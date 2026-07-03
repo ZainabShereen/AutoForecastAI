@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forecast Results</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 AutoForecast AI Results</h1>
+
+    <!-- Dataset Summary -->
+     <div class="card">
+        <h2>Dataset Summary</h2>
+        <div class="summary-grid">
+            <div class="summary-box">
+                <h3>{{ rows }}</h3>
+                <p>Total Rows</p>
+            </div>
+            <div class="summary-box">
+                <h3>{{ columns }}</h3>
+                <p>Total Columns</p>
+            </div>
+            <div class="summary-box">
+                <h3>{{ missing_values }}</h3>
+                <p>Missing Values Found</p>
+            </div>
+            <div class="summary-box">
+                <h3>{{ duplicate_values }}</h3>
+                <p>Duplicates Found</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detected Columns -->
+     <div class="card">
+        <h2>🎯 Detected Columns</h2>
+        <table class="model-table">
+            <tr>
+                <th>Type</th>
+                <th>Column Name</th>
+            </tr>
+            <tr>
+                <td>Date Column</td>
+                <td>{{ date_column }}</td>
+            </tr>
+            <tr>
+                <td>Forecast Target Column</td>
+                <td>{{ target_column }}</td>
+            </tr>
+        </table>
+    </div>
+    
+    <div class="card">
+        <h2>🎯 Select Forecast Column</h2>
+        <form action="/forecast" method="POST">
+            <input
+            type="hidden"
+            name="filepath"
+            value="{{ filepath }}"
+            >
+            <select
+            name="target_column"
+            required
+            >
+            
+            {% for col in numeric_columns %}
+            
+            <option value="{{ col }}">
+                {{ col }}
+            </option>
+            
+            {% endfor %}
+        </select>
+        
+        <br><br>
+        <button type="submit">
+            Generate Forecast
+        </button>
+    </form>
+</div>
+
+    <!-- Dataset Preview -->
+     <div class="card">
+        <h2>🧹 Auto Data Cleaning Report</h2>
+        <table class="model-table">
+            <tr>
+                <th>Issue</th>
+                <th>Fixed Count</th>
+            </tr>
+            <tr>
+                <td>Missing Values Fixed</td>
+                <td>{{ missing_fixed }}</td>
+            </tr>
+            <tr>
+                <td>Duplicates Removed</td>
+                <td>{{ duplicates_removed }}</td>
+            </tr>
+            <tr>
+                <td>Outliers Removed</td>
+                <td>{{ outliers_removed }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Model Comparison -->
+     <div class="card">
+        <h2>🤖 Model Comparison</h2>
+        <table class="model-table">
+            <tr>
+                <th>Model</th>
+                <th>RMSE</th>
+            </tr>
+            <tr>
+                <td>Linear Regression</td>
+                <td>{{ lr_rmse }}</td>
+            </tr>
+            <tr>
+                <td>Exponential Smoothing</td>
+                <td>{{ exp_rmse }}</td>
+            </tr>
+            <tr>
+                <td>Random Forest</td>
+                <td>{{ rf_rmse }}</td>
+            </tr>
+            <tr>
+                <td>XGBoost</td>
+                <td>{{ xgb_rmse }}</td>
+            </tr>
+        </table>
+        <br>
+        <h3>
+            🏆 Best Model :
+            <span style="color:green">
+                {{ best_model }}
+            </span>
+        </h3>
+    </div>
+
+    <!-- Forecast Table -->
+    <div class="card">
+
+        <h2>Next 6 Months Forecast</h2>
+
+        <table>
+
+            <tr>
+                <th>Month</th>
+                <th>Predicted Sales</th>
+            </tr>
+
+            {% for value in forecast %}
+
+            <tr>
+                <td>Month {{ loop.index }}</td>
+                <td>{{ value }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- Forecast Graph -->
+    <div class="card">
+
+        <h2>Forecast Graph</h2>
+
+        <img src="{{ url_for('static', filename='charts/forecast.png') }}"
+             alt="Forecast Chart"
+             width="800">
+
+    </div>
+
+    <!-- AI Insight -->
+    <div class="card">
+
+        <h2>AI Insight</h2>
+
+        <p>
+            Based on the historical data,
+            <strong>{{ best_model }}</strong>
+            achieved the lowest forecasting error and was automatically selected
+            as the best model for future prediction.
+        </p>
+
+    </div>
+
+    <!-- Upload Again -->
+    <div class="card">
+
+        <a href="/">
+            <button>
+                Upload Another Dataset
+            </button>
+        </a>
+
+    </div>
+    
+    <div style="text-align:center;margin-top:20px;">
+        <a href="/{{ pdf_path }}"
+        target="_blank">
+        <button class="btn btn-danger">
+            Download PDF Report
+        </button>
+    </a>
+</div>
+
+</div>
+
+</body>
+</html>

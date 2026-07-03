@@ -1,0 +1,106 @@
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+    margin-top:50px;
+    text-align:center;
+}
+
+h1{
+    color:#1f4e79;
+}
+
+form{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input[type=file]{
+    margin:20px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background:#1f4e79;
+    color:white;
+    font-size:16px;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.card{
+    background:white;
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table, th, td{
+    border:1px solid #ddd;
+}
+
+th, td{
+    padding:10px;
+    text-align:center;
+}
+.summary-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.summary-box{
+    background:#f5f7fa;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.summary-box h3{
+    font-size:30px;
+    margin:0;
+}
+
+.model-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.model-table th,
+.model-table td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+.model-table th{
+    background:#2563eb;
+    color:white;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
